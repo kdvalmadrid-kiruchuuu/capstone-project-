@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dance Circuit HS Club '26–'27 | Navigation Menu</title>
+  <style>
+    :root {
+      --black: #08060a;
+      --deep-purple: #21102b;
+      --purple: #54245f;
+      --pink: #ff3f9b;
+      --soft-pink: #ff9acb;
+      --pale-pink: #ffd5e9;
+      --white: #fffaff;
+      --silver: #d8cbd7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 30px 22px 60px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(100, 35, 112, 0.28), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 63, 155, 0.09), transparent 50%),
+        var(--black);
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .top-banner {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 26px;
+      background: linear-gradient(110deg, #fff 0%, #fffaff 52%, #ffe8f3 100%);
+      border: 1px solid rgba(255, 154, 203, 0.8);
+      box-shadow: 0 0 0 4px rgba(255, 63, 155, 0.08), 0 8px 28px rgba(255, 63, 155, 0.14);
+      color: var(--pink);
+    }
+
+    .club-title {
+      flex: 1;
+      text-align: center;
+      font-size: clamp(17px, 2.2vw, 25px);
+      letter-spacing: 1.7px;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: #ec328d;
+      text-shadow: 0 1px 0 #fff;
+    }
+
+    .emblem {
+      width: 92px;
+      min-width: 70px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: #09070b;
+      font-family: Arial, sans-serif;
+    }
+
+    .emblem .big-star {
+      font-size: 57px;
+      line-height: 1;
+      color: #09070b;
+      -webkit-text-stroke: 2px var(--pink);
+      text-shadow: 3px 3px 0 var(--pink), 0 0 10px rgba(255, 63, 155, .25);
+      transform: rotate(-13deg);
+    }
+
+    .emblem .small-star {
+      position: absolute;
+      font-size: 21px;
+      color: #08060a;
+    }
+
+    .emblem .one { top: 0; left: 2px; }
+    .emblem .two { right: 2px; bottom: 3px; font-size: 17px; }
+    .emblem .spark { position: absolute; right: 11px; top: 3px; color: var(--pink); font-size: 19px; }
+
+    .intro {
+      text-align: center;
+      margin: 30px 0 23px;
+    }
+
+    .eyebrow {
+      color: var(--soft-pink);
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 39px);
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff4fa;
+      text-shadow: 0 0 13px rgba(255, 63, 155, .45);
+    }
+
+    .subtitle {
+      color: #c9a9c9;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      margin: 10px 0 0;
+    }
+
+    .menu-wrap {
+      position: relative;
+      margin: 34px auto 0;
+      padding: 0 14px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(12px, 2.3vw, 28px);
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-item {
+      position: relative;
+      min-width: 0;
+    }
+
+    .menu-link {
+      min-height: 58px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 10px;
+      background: linear-gradient(135deg, #fffaff, #f5eaf2);
+      border: 1px solid #e8bfd5;
+      color: #ed3d91;
+      text-decoration: none;
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      box-shadow: 0 5px 0 #8b376c, 0 9px 20px rgba(0, 0, 0, .35);
+      transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+
+    .menu-link:hover,
+    .menu-link:focus-visible {
+      color: #fff;
+      background: linear-gradient(135deg, #ff4ba2, #9e3baf);
+      border-color: #ffb2d5;
+      transform: translateY(-6px);
+      box-shadow: 0 5px 0 #5a245e, 0 0 22px rgba(255, 63, 155, .58);
+      outline: none;
+    }
+
+    .menu-link:active {
+      transform: translateY(-2px);
+    }
+
+    .submenu {
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(9px);
+      position: absolute;
+      top: calc(100% + 13px);
+      left: 0;
+      width: 100%;
+      min-width: 175px;
+      padding: 9px;
+      background: linear-gradient(155deg, #2b1534, #120c17);
+      border: 1px solid rgba(255, 105, 180, .7);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .55), 0 0 17px rgba(255, 63, 155, .2);
+      z-index: 5;
+      transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+
+    .menu-item:hover .submenu,
+    .menu-item:focus-within .submenu {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .submenu a {
+      display: block;
+      padding: 11px 10px;
+      margin: 3px 0;
+      color: #ffd1e7;
+      background: rgba(255, 255, 255, .045);
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.35;
+      transition: background .2s ease, color .2s ease, padding-left .2s ease, border-color .2s ease;
+    }
+
+    .submenu a:hover,
+    .submenu a:focus-visible {
+      color: #fff;
+      background: rgba(255, 63, 155, .2);
+      border-left-color: var(--pink);
+      padding-left: 15px;
+      outline: none;
+    }
+
+    .star-trail {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 30px 0 0;
+      color: var(--pink);
+      pointer-events: none;
+      height: 65px;
+    }
+
+    .trail {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      color: #ff3f9b;
+      text-shadow: 0 0 9px rgba(255, 63, 155, .45);
+      transform: rotate(-13deg);
+    }
+
+    .trail.right {
+      transform: rotate(13deg) scaleX(-1);
+    }
+
+    .trail span:nth-child(1) { font-size: 13px; }
+    .trail span:nth-child(2) { font-size: 21px; }
+    .trail span:nth-child(3) { font-size: 33px; }
+    .trail span:nth-child(4) { font-size: 43px; }
+    .trail span:nth-child(5) { font-size: 29px; }
+    .trail span:nth-child(6) { font-size: 17px; }
+
+    .bottom-note {
+      text-align: center;
+      margin-top: 40px;
+      color: #8e718b;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 18px 14px 40px; }
+      .top-banner { min-height: 92px; padding: 12px; gap: 5px; }
+      .emblem { width: 62px; min-width: 52px; transform: scale(.78); }
+      .club-title { font-size: 15px; letter-spacing: 1px; }
+      .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 13px; }
+      .submenu { min-width: 100%; }
+      .star-trail { margin-top: 35px; }
+    }
+
+    @media (max-width: 380px) {
+      .menu-link { font-size: 12px; letter-spacing: .8px; padding: 12px 5px; }
+      .club-title { font-size: 12px; }
+      .emblem { transform: scale(.65); width: 45px; min-width: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top-banner">
+      <div class="emblem" aria-hidden="true">
+        <span class="small-star one">★</span>
+        <span class="big-star">★</span>
+        <span class="small-star two">★</span>
+        <span class="spark">✧</span>
+      </div>
+      <div class="club-title">Dance Circuit HS Club '26–'27</div>
+      <div class="emblem" aria-hidden="true">
+        <span class="small-star one">★</span>
+        <span class="big-star">★</span>
+        <span class="small-star two">★</span>
+        <span class="spark">✧</span>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Welcome to our world</p>
+      <h1>Dance Circuit</h1>
+      <p class="subtitle">Move with passion. Dance with purpose.</p>
+    </section>
+
+    <div class="menu-wrap">
+      <nav class="menu" aria-label="Main navigation">
+        <div class="menu-item">
+          <a class="menu-link" href="#home" onclick="openClubPage(event, 'Home', 'Welcome to Dance Circuit HS Club! Our homepage is being prepared.');">Home</a>
+          <div class="submenu">
+            <a href="#welcome" onclick="openClubPage(event, 'Welcome', 'Welcome to Dance Circuit HS Club!');">Welcome</a>
+            <a href="#updates" onclick="openClubPage(event, 'Updates', 'Club updates will be posted here.');">Updates</a>
+            <a href="#news" onclick="openClubPage(event, 'News', 'The latest Dance Circuit news will appear here.');">News</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a class="menu-link" href="#about" onclick="openClubPage(event, 'About', 'Get to know Dance Circuit HS Club.');">About</a>
+          <div class="submenu">
+            <a href="#about-club" onclick="openClubPage(event, 'About Our Club', 'Learn more about Dance Circuit HS Club.');">About our club</a>
+            <a href="#officers" onclick="openClubPage(event, 'Class Officers', 'The list of club officers will be added here.');">List of class officers</a>
+            <a href="#members" onclick="openClubPage(event, 'Club Members', 'The list of club members will be added here.');">List of all members</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a class="menu-link" href="#gallery" onclick="openClubPage(event, 'Gallery', 'Dance Circuit photos and memories will be collected here.');">Gallery</a>
+          <div class="submenu">
+            <a href="#practices" onclick="openClubPage(event, 'Dance Practices', 'Photos and highlights from dance practices will appear here.');">Dance practices</a>
+            <a href="#performances" onclick="openClubPage(event, 'Performances', 'Performance photos and highlights will appear here.');">Performances</a>
+            <a href="#events" onclick="openClubPage(event, 'Club Events', 'Club event memories will appear here.');">Club events</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a class="menu-link" href="#contact" onclick="openClubPage(event, 'Contact Us', 'Find the Dance Circuit HS Club contact information here.');">Contact Us</a>
+          <div class="submenu">
+            <a href="#location" onclick="openClubPage(event, 'Location', 'Our club location details will be added here.');">Location</a>
+            <a href="#telephone" onclick="openClubPage(event, 'Telephone', 'Our contact number will be added here.');">Telephone</a>
+            <a href="#socials" onclick="openClubPage(event, 'Social Media', 'Our official social media links will be added here.');">Social media</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="star-trail" aria-hidden="true">
+      <div class="trail"><span>✦</span><span>✧</span><span>★</span><span>☆</span><span>★</span><span>✧</span></div>
+      <div class="trail right"><span>✦</span><span>✧</span><span>★</span><span>☆</span><span>★</span><span>✧</span></div>
+    </div>
+
+    <footer class="bottom-note">Dance Circuit HS Club · School Year 2026–2027</footer>
+  </main>
+
+  <script>
+    function openClubPage(event, heading, message) {
+      event.preventDefault();
+
+      const newTab = window.open("", "_blank");
+      if (!newTab) {
+        alert("Please allow pop-ups for this page so the navigation links can open in a new tab.");
+        return;
+      }
+
+      const safeHeading = String(heading).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+
+      const safeMessage = String(message).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+
+      newTab.document.open();
+      newTab.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${safeHeading} | Dance Circuit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 25px;
+      display: grid; place-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff5fb; text-align: center;
+      background: radial-gradient(ellipse at top, #3b1747, transparent 55%), #08060a;
+    }
+    main {
+      width: min(620px, 100%); padding: 48px 28px;
+      border: 1px solid #ff6caf; background: rgba(34, 15, 42, .85);
+      box-shadow: 0 0 28px rgba(255, 63, 155, .2);
+    }
+    .star { color: #ff4ba2; font-size: 30px; }
+    h1 { color: #ff9acb; font-size: clamp(25px, 5vw, 38px); letter-spacing: 2px; }
+    p { color: #e7c9dd; line-height: 1.8; }
+    a { display: inline-block; margin-top: 18px; padding: 12px 22px; color: white;
+        text-decoration: none; background: #b63882; border: 1px solid #ff9acb; }
+    a:hover { background: #e94398; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="star">✦ ★ ✧</div>
+    <h1>${safeHeading}</h1>
+    <p>${safeMessage}</p>
+    <p>Dance Circuit HS Club '26–'27</p>
+    <a href="javascript:window.close()">Close this tab</a>
+  </main>
+</body>
+</html>`);
+      newTab.document.close();
+    }
+  </script>
+</body>
+</html>
